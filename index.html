@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#123c50">
+    <title>SDMA + Cystatin C Research eGFR Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="calculator.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="page-header">
+        <p class="eyebrow">Version 4 · Research model</p>
+        <h1>SDMA + Cystatin C eGFR Calculator</h1>
+        <p>Prespecified, source-constrained calibration; no patient values were used to select the SDMA coefficient.</p>
+      </header>
+
+      <section class="notice" role="note" aria-label="Research-only warning">
+        <strong>Research only — not for clinical use.</strong>
+        The SDMA estimate and combined result are theoretical and unvalidated.
+        They must not be used to diagnose, treat, or make health decisions.
+      </section>
+
+      <section class="panel" aria-labelledby="inputs-heading">
+        <h2 id="inputs-heading">Calculator</h2>
+        <form id="calculator-form" novalidate>
+          <div class="field-grid">
+            <label for="sdma">SDMA <span>ng/mL</span>
+              <input id="sdma" name="sdma" type="number" min="0" step="any" inputmode="decimal" autocomplete="off" required>
+              <small>Reference shown: Quest 73–135 ng/mL</small>
+            </label>
+            <label for="cystatin">Cystatin C <span>mg/L</span>
+              <input id="cystatin" name="cystatin" type="number" min="0" step="any" inputmode="decimal" autocomplete="off" required>
+              <small>Reference shown: Quest 0.52–1.37 mg/L</small>
+            </label>
+            <label for="age">Age <span>years</span>
+              <input id="age" name="age" type="number" min="18" max="120" step="1" inputmode="numeric" autocomplete="off" required>
+              <small>Adults 18 and older</small>
+            </label>
+            <label for="sex">Sex used by 2012 CKD-EPI equation
+              <select id="sex" name="sex" required>
+                <option value="">Select</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+              </select>
+              <small>The equation applies a female coefficient.</small>
+            </label>
+          </div>
+          <p id="validation-message" class="validation-message" role="alert" aria-live="polite"></p>
+          <div class="actions">
+            <button type="submit">Calculate</button>
+            <button id="clear-button" class="secondary-button" type="reset">Clear</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel results-panel" aria-labelledby="results-heading" aria-live="polite">
+        <h2 id="results-heading">Theoretical combined eGFR</h2>
+        <output id="combined-result" class="combined-result" for="sdma cystatin age sex">—</output>
+        <p class="unit">mL/min/1.73 m²</p>
+        <div class="result-grid">
+          <div><span>Cystatin C eGFR</span><strong id="cystatin-result">—</strong></div>
+          <div><span>SDMA eGFR</span><strong id="sdma-result">—</strong></div>
+          <div><span>GFR category</span><strong id="gfr-category">—</strong></div>
+        </div>
+        <p id="result-status" class="result-status">Enter values above.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="model-heading">
+        <h2 id="model-heading">Prespecified model</h2>
+        <dl class="model-list">
+          <div><dt>SDMA conversion</dt><dd>SDMA (ng/mL) ÷ 202.25 = SDMA (µmol/L)</dd></div>
+          <div><dt>SDMA eGFR</dt><dd>33.882830 ÷ SDMA (µmol/L)</dd></div>
+          <div><dt>Combined estimate</dt><dd>√(SDMA eGFR × cystatin C eGFR)</dd></div>
+        </dl>
+        <p class="small-print">No SDMA-specific age or sex coefficient is applied. The SDMA coefficient is fixed from three published measured-GFR category medians, not fitted to individual patient results.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="categories-heading">
+        <h2 id="categories-heading">GFR categories</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Category</th><th>eGFR (mL/min/1.73 m²)</th><th>Term</th></tr></thead>
+            <tbody>
+              <tr><th>G1</th><td>≥90</td><td>Normal or high</td></tr>
+              <tr><th>G2</th><td>60–89</td><td>Mildly decreased</td></tr>
+              <tr><th>G3a</th><td>45–59</td><td>Mildly to moderately decreased</td></tr>
+              <tr><th>G3b</th><td>30–44</td><td>Moderately to severely decreased</td></tr>
+              <tr><th>G4</th><td>15–29</td><td>Severely decreased</td></tr>
+              <tr><th>G5</th><td>&lt;15</td><td>Kidney failure</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small-print">These ranges are for reference only. eGFR category alone does not diagnose chronic kidney disease.</p>
+      </section>
+
+      <footer>
+        <p><strong>Limitations:</strong> The SDMA equation and combined result are investigational, not clinically validated, and not a substitute for clinician judgment. The CKD-EPI cystatin C equation is the only validated component represented here.</p>
+      </footer>
+    </main>
+  </body>
+</html>
